@@ -9,23 +9,19 @@ let movies = [];
 let nextId = 1;
 
 function renderMovies() {
-    movieList.innerHTML = "";
-    for (const m of movies) {
-        const li = document.createElement("li");
-        li.className = "item";
-        li.dataset.id = String(m.id);
-        li.innerHTML = `
+    li.innerHTML = `
             <div>
                 <strong>${m.title}</strong>
                 <span class="badge">${m.year}</span>
             </div>
             <div class="actions">
-                <!-- En ramas se añadirán botones por película -->
+                <button class="small del" data-action="delete">Eliminar</button>
             </div>
         `;
+
         movieList.appendChild(li);
     }
-}
+
 
 function addMovie() {
     const title = titleInput.value.trim();
@@ -37,6 +33,10 @@ function addMovie() {
     movies.push({ id: nextId++, title, year });
     titleInput.value = "";
     yearInput.value = "";
+    renderMovies();
+}
+function deleteMovieById(id) {
+    movies = movies.filter(m => m.id !== id);
     renderMovies();
 }
 
